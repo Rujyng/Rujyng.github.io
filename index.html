@@ -1,924 +1,196 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tan Nguyen</title>
-
-  <!--
-    - favicon
-  -->
-  <!-- <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon"> -->
-
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!--
-    - google font link
-  -->
+  <meta name="description" content="Tan Nguyen — software developer, CS grad student at Western Washington University, and researcher.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
 </head>
-
 <body>
-
-  <!--
-    - #MAIN
-  -->
-
-  <main>
-
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/Avatar.jpeg" alt="Richard hanrick" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="an Nguyen">Tan Nguyen</h1>
-
-          <p class="title">CS Grad Student | Software Engineer</p>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">Tan Nguyen</a>
+      <nav class="nav">
+        <a href="#projects">Projects</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#contact">Contact</a>
+        <a href="Resume_v2.pdf" target="_blank" rel="noopener">CV</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:tnguyen3758@gmail.com" class="contact-link">tnguyen3758@gmail.com</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">LinkedIn</p>
-
-              <a href="https://www.linkedin.com/in/tnguyen3758/" 
-                class="contact-link" 
-                target="_blank" 
-                rel="noopener noreferrer">
-                https://www.linkedin.com/in/tnguyen3758/
-              </a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="logo-github"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">GitHub</p>
-
-              <a href="https://github.com/Rujyng"
-                class="contact-link"
-                target="_blank"
-                rel="noopener noreferrer">
-                https://github.com/Rujyng
-              </a>
-            </div>
-
-          </li>
-
-
-
-          <!-- <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+14255245041" class="contact-link">+1 (425) 524-5041</a>
-            </div>
-
-          </li> -->
-
-<!--           <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="2002-03-14">March 14, 2002</time>
-            </div>
-
-          </li> -->
-
-          <!-- <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>Seattle, Washington, USA</address>
-            </div>
-
-          </li> -->
-
-        </ul>
-
-        <div class="separator"></div>
-
-<!--         <ul class="social-list">
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-facebook"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-twitter"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-
-        </ul> -->
-
-      </div>
-
-    </aside>
-
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
-          </li>
-
-<!--           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Blog</button>
-          </li> -->
-
-          <!-- <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li> -->
-
-        </ul>
-
       </nav>
-
-
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-        <p>
-          I'm a Computer Science M.S. student at Western Washington University focused on building reliable, production-ready software.
-          My recent work includes full-stack development on AWS (Lambda, API Gateway, DynamoDB, Amplify), client-facing API integrations,
-          and infrastructure as code using AWS CDK.
-        </p>
-
-        <p>
-          I'm also doing research on AI-assisted fault diagnosis by fine-tuning models to classify human error modes in student code.
-          Outside of research, I build projects like a YouTube video summarizer with a serverless backend and an ML pipeline that predicts
-          review ratings using TF-IDF and model tuning.
-        </p>
-      </section>
-
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-          <h3 class="h3 service-title">What I’m doing now</h3>
-
-          <ul class="service-list">
-
-            <!-- Graduate Coursework -->
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/CSmentor.svg" alt="Coursework icon" width="40">
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Graduate Coursework & Projects</h4>
-                <p class="service-item-text">
-                  Completing graduate-level coursework in computer science while building projects in systems, cloud computing, and machine learning.
-                </p>
-              </div>
-            </li>
-
-            <!-- Teaching Assistant -->
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/CSmentor.svg" alt="Teaching icon" width="40">
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Teaching Assistant – Data Structures & Algorithms</h4>
-                <p class="service-item-text">
-                  Supporting undergraduate students through labs, grading, and one-on-one help, with a focus on correctness, performance, and clean code.
-                </p>
-              </div>
-            </li>
-
-            <!-- Research -->
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/AIresearch.svg" alt="Research icon" width="40">
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Research & Independent Study</h4>
-                <p class="service-item-text">
-                  Conducting eye-tracking experiments to capture programmers’ eye movement patterns during coding, mapping those signals to human error modes, and training machine learning models to predict error types from real-time gaze data.
-                </p>
-              </div>
-            </li>
-
-          </ul>
-        </section>
-
-
-
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="80" data-modal-img>
-              </figure>
-
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
-            </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
-
-              <time datetime="2021-06-14">14 June, 2021</time>
-
-              <div data-modal-text>
-                <p>
-                  Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                  lot of experience
-                  and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                  consectetur adipiscing
-                  elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                </p>
-              </div>
-
-            </div>
-
-          </section>
-
-        </div>
-
-      </article>
-
-
-
-
-
-<!-- #RESUME -->
-<article class="resume" data-page="resume">
-
-  <header>
-    <h2 class="h2 article-title">Resume</h2>
+    </div>
   </header>
 
-  <!-- Education -->
-  <section class="timeline">
-    <div class="title-wrapper">
-      <div class="icon-box">
-        <ion-icon name="school-outline"></ion-icon>
+  <main id="top">
+    <!-- Hero (full screen, animated constellation background) -->
+    <section class="hero-wrap">
+      <canvas id="constellation" aria-hidden="true"></canvas>
+      <div class="hero container">
+      <img class="avatar" src="profile.jpg" alt="Tan Nguyen" width="140" height="140">
+      <h1>Tan Nguyen</h1>
+      <p class="tagline">Software Developer, Researcher &amp; CS Grad Student</p>
+      <div class="socials">
+        <a href="https://github.com/Rujyng" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>
+        </a>
+        <a href="mailto:tnguyen3758@gmail.com" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/tnguyen3758/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="Resume_v2.pdf" target="_blank" rel="noopener" aria-label="Resume" title="Resume">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg>
+        </a>
       </div>
-      <h3 class="h3">Education</h3>
-    </div>
-
-    <ol class="timeline-list">
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">Master of Science in Computer Science</h4>
-        <span>Expected Graduation Mar 2027</span>
-        <p class="timeline-text">
-          Western Washington University - Bellingham, WA
-        </p>
-      </li>
-
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">Bachelor of Science in Computer Science</h4>
-        <span>Jan 2023 – Dec 2024</span>
-        <p class="timeline-text">
-          Western Washington University - Bellingham, WA<br>
-          <!-- GPA: 3.7 -->
-        </p>
-      </li>
-    </ol>
-  </section>
-
-  <!-- Professional Experience -->
-  <section class="timeline">
-    <div class="title-wrapper">
-      <div class="icon-box">
-        <ion-icon name="briefcase-outline"></ion-icon>
       </div>
-      <h3 class="h3">Professional Experience</h3>
-    </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+    </section>
 
-    <ol class="timeline-list">
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">Full Stack Developer Intern - Cai3p0</h4>
-        <span>Jul 2025 – Sep 2025</span>
-        <p class="timeline-text">
-          <br>
-          ◦ Contributed to production systems used by 15+ real estate company clients, building and deploying AI-driven full-stack applications on AWS using Lambda, API Gateway, DynamoDB, and Amplify within a serverless architecture.<br>
-          ◦ Owned and delivered 8 end-to-end API integrations (including ElevenLabs, GoHighLevel, Salesforce, and LangChain), working from initial requirements through implementation, testing, and production deployment.<br>
-          ◦ Reduced average integration turnaround time by 40% by improving how integrations were implemented and deployed.<br>
-          ◦ Collaborated with engineers to ship features reliably, contributing to 24 successful production releases via GitLab CI/CD with minimal post-deployment issues.<br>
-          ◦ Implemented infrastructure as code using AWS CDK, provisioning cloud resources with least-privilege IAM policies, CloudWatch monitoring and alerts, and secure secrets management via AWS Systems Manager Parameter Store.
-        </p>
-      </li>
-    </ol>
-  </section>
-
-  <!-- Certifications -->
-  <section class="timeline">
-    <div class="title-wrapper">
-      <div class="icon-box">
-        <ion-icon name="ribbon-outline"></ion-icon>
+    <!-- About -->
+    <section id="about" class="section container">
+      <div class="intro">
+        <p><strong>Hey!</strong> I'm Tan, a Master's student in Computer Science at Western Washington University
+        and a software developer. I build full-stack and cloud backend systems — from React Native apps to AWS
+        serverless pipelines — and I do research on human error in software development.</p>
+        <p>I'm an AWS Certified Developer, a teaching assistant for algorithms and data structures courses,
+        and first author of a paper accepted at QRS 2026.</p>
       </div>
-      <h3 class="h3">Certifications</h3>
-    </div>
+    </section>
 
-    <ol class="timeline-list">
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">AWS Certified Developer – Associate (DVA-C02)</h4>
-        <span>Feb 2025</span>
-        <p class="timeline-text">
-          Issued by Amazon Web Services (AWS)
-        </p>
-      </li>
-    </ol>
-  </section>
-
-  <!-- Projects -->
-  <section class="timeline">
-    <div class="title-wrapper">
-      <div class="icon-box">
-        <ion-icon name="code-working-outline"></ion-icon>
+    <!-- Projects -->
+    <section id="projects" class="section container">
+      <h2>My top projects</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-thumb" aria-hidden="true">🎣</div>
+          <div class="card-body">
+            <h3>Fishing Highlight Generator</h3>
+            <p>A Python/AWS video pipeline that uses S3, Rekognition, FFmpeg, and Whisper to find fishing events in long footage and produce ranked, captioned highlight clips for social media.</p>
+            <ul class="tags"><li>Python</li><li>AWS</li><li>FFmpeg</li><li>Whisper</li></ul>
+            <a class="card-link" href="https://github.com/Rujyng" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-thumb" aria-hidden="true">⚙️</div>
+          <div class="card-body">
+            <h3>Multilevel Feedback Queue Scheduler</h3>
+            <p>A CPU scheduler in C with queue-based data structures, process preemption, and priority scheduling.</p>
+            <ul class="tags"><li>C</li><li>Operating Systems</li></ul>
+            <a class="card-link" href="https://github.com/Rujyng" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-thumb" aria-hidden="true">👁️</div>
+          <div class="card-body">
+            <h3>Eye-Tracking &amp; Software Defects</h3>
+            <p>Research on how human error training affects defect prevention, measured with an eye tracker. Accepted at QRS 2026, with ML models in development.</p>
+            <ul class="tags"><li>Research</li><li>Machine Learning</li></ul>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card-thumb card-thumb-top" src="assets/images/research-poster.jpg" alt="Research poster: An Approach for Human Error Root Cause Analysis based on Large Language Models" loading="lazy">
+          <div class="card-body">
+            <h3>LLM Human Error Root Cause Analysis</h3>
+            <p>Fine-tuned an LLM with LoRA for multi-label classification of human error modes in student code submissions. Presented at WWU Scholars Week.</p>
+            <ul class="tags"><li>LLMs</li><li>LoRA</li><li>Research</li></ul>
+            <a class="card-link" href="assets/pdf/Scholars_Week_Poster.pdf" target="_blank" rel="noopener">View poster →</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card-thumb" src="assets/images/seam-carving.jpg" alt="Seam carving output showing a seam traced through a photo" loading="lazy">
+          <div class="card-body">
+            <h3>Seam Carving</h3>
+            <p>A content-aware image resizing tool in Java that uses dynamic programming to remove low-energy seams while preserving key visual content.</p>
+            <ul class="tags"><li>Java</li><li>Dynamic Programming</li><li>Graphs</li></ul>
+            <a class="card-link" href="assets/videos/seam_carving_demo.mp4" target="_blank" rel="noopener">Watch demo →</a>
+          </div>
+        </article>
       </div>
-      <h3 class="h3">Projects</h3>
-    </div>
+    </section>
 
-    <ol class="timeline-list">
+    <!-- Timeline -->
+    <section id="timeline" class="section container">
+      <h2>Timeline</h2>
+      <ol class="timeline">
+        <li>
+          <span class="tl-date">Sep 2026 – Present</span>
+          <h3>Software Developer · Lallia</h3>
+          <p class="tl-sub">Part-time contract</p>
+          <p>Full-stack features for a voice storytelling app (React Native, TypeScript, Node.js, Supabase). Native Kotlin audio handling for Android playback, plus a workflow that redacts user-selected content from transcripts and recordings.</p>
+        </li>
+        <li>
+          <span class="tl-date">Sep 2025 – Present</span>
+          <h3>Research Lead · Eye-Tracking Study</h3>
+          <p class="tl-sub">Western Washington University</p>
+          <p>Leading a four-member team. First author of <em>“Evaluating the Effects of Human Error Training on Software Defect Prevention Using an Eye Tracker”</em>, accepted at QRS 2026.</p>
+        </li>
+        <li>
+          <span class="tl-date">Jun 2025 – Sep 2025</span>
+          <h3>Backend Developer Intern · Cai3p0</h3>
+          <p class="tl-sub">AWS backend</p>
+          <p>Built AWS backend services for an app serving 15+ real estate companies. Shipped 8 API integrations (Salesforce, GoHighLevel, ElevenLabs), cutting integration turnaround by 30%, and delivered 24 features and fixes through GitLab CI/CD.</p>
+        </li>
+        <li>
+          <span class="tl-date">Feb 2025</span>
+          <h3>AWS Certified Developer – Associate</h3>
+          <p class="tl-sub">DVA-C02</p>
+        </li>
+        <li>
+          <span class="tl-date">Feb 2024 – Jun 2025</span>
+          <h3>Researcher · AI-Assisted Fault Diagnosis</h3>
+          <p class="tl-sub">Western Washington University</p>
+          <p>Fine-tuned large language models for multi-label classification of human error modes in annotated programming submissions. <a href="assets/pdf/Scholars_Week_Poster.pdf" target="_blank" rel="noopener">View poster</a></p>
+        </li>
+        <li>
+          <span class="tl-date">Jun 2023 – Present</span>
+          <h3>Teaching Assistant · Computer Science</h3>
+          <p class="tl-sub">Western Washington University</p>
+          <p>CSCI 241, 305, 345, 405, and 511: data structures, algorithms, and object-oriented design.</p>
+        </li>
+        <li>
+          <span class="tl-date">Jan 2023 – Dec 2024</span>
+          <h3>B.S. Computer Science</h3>
+          <p class="tl-sub">Western Washington University</p>
+          <p>Now pursuing an M.S. in Computer Science, expected March 2027.</p>
+        </li>
+      </ol>
+    </section>
 
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">Review Rating Prediction Via Machine Learning</h4>
-        <span>Fall 2025</span>
-        <p class="timeline-text">
-          Python, scikit-learn, TF-IDF, Model Tuning<br><br>
-          ◦ Developed a text-based ML pipeline to predict user ratings from reviews, training and tuning models with TF-IDF features and selecting the best-performing model based on dev-set MSE.
-        </p>
-      </li>
-
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">YouTube Video Summarizer</h4>
-        <span>Jan 2025 - Present</span>
-        <p class="timeline-text">
-          React, AWS API Gateway, AWS Lambda, LangChain, AWS EC2, AWS S3<br><br>
-          ◦ Built a YouTube video summarization tool with a React frontend and a backend leveraging AWS API Gateway,
-          Lambda, and LangChain.<br>
-          ◦ Employed AWS EC2 for deployment and AWS S3 for storage to ensure scalability and seamless data handling.
-        </p>
-      </li>
-
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">Chaos Engineering</h4>
-        <span>Jan 2024 - Dec 2024</span>
-        <p class="timeline-text">
-          Python, OpenStack, Docker, Security<br><br>
-          ◦ Built a testing environment in the Cyber Range Poulsbo using Docker for containerization and Python for
-          automation to simulate vulnerabilities such as DDoS and SQL injection.
-        </p>
-      </li>
-
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">Multilevel Feedback Queue Process Scheduler</h4>
-        <span>May 2024 - Jun 2024</span>
-        <p class="timeline-text">
-          C, Operating Systems, CPU Scheduling, Algorithm Optimization<br><br>
-          ◦ Developed a multilevel feedback queue CPU scheduler with high-priority FCFS and low-priority scheduling,
-          supporting both preemptive and non-preemptive modes.<br>
-          ◦ Optimized quantum values to reduce wait times, prevent starvation, and improve scheduling efficiency.
-        </p>
-      </li>
-
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">Seam Carving</h4>
-        <span>June 2022 - July 2022</span>
-        <p class="timeline-text">
-          Java, File I/O, Graph Algorithms, Dynamic Programming<br><br>
-          ◦ Built a content-aware image resizing tool in Java using the seam carving algorithm, applying dynamic
-          programming to remove low-energy seams for optimal image reduction while preserving key visual content.
-        </p>
-      </li>
-
-    </ol>
-  </section>
-
-  <!-- Research -->
-  <section class="timeline">
-    <div class="title-wrapper">
-      <div class="icon-box">
-        <ion-icon name="flask-outline"></ion-icon>
-      </div>
-      <h3 class="h3">Research</h3>
-    </div>
-
-    <ol class="timeline-list">
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">AI-Assisted Fault Diagnosis for Programmers</h4>
-        <span>Feb 2024 - Present</span>
-        <p class="timeline-text">
-          Mentor: Professor Fuqun Huang - Computer Science Department, Western Washington University<br><br>
-          ◦ Conducting research on fault diagnosis in code by fine-tuning large language models to detect human error
-          modes through multi-label classification of annotated student programming submissions.
-        </p>
-      </li>
-    </ol>
-  </section>
-
-
-  <!-- Experience -->
-  <section class="timeline">
-    <div class="title-wrapper">
-      <div class="icon-box">
-        <ion-icon name="briefcase-outline"></ion-icon>
-      </div>
-      <h3 class="h3">Teaching Experience</h3>
-    </div>
-
-    <ol class="timeline-list">
-
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">Mentor, Intro to Computer Science</h4>
-        <span>Jun 2024 – Jun 2025</span>
-        <p class="timeline-text">
-          CoderSchool, Vietnam (Remote)<br><br>
-          ◦ Mentor students weekly on Harvard’s CS50 material, guiding them through foundational concepts and
-          programming exercises.
-        </p>
-      </li>
-
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">Teaching Assistant - Data Structures & Algorithms</h4>
-        <span>Jun 2023 - Present</span>
-        <p class="timeline-text">
-          Western Washington University - Bellingham, WA<br><br>
-          ◦ Mentored 50+ students in advanced algorithms, covering data structures, divide and conquer, dynamic
-          programming, and greedy algorithms.<br>
-          ◦ Led sessions on graph algorithms (spanning trees, shortest paths, network flows) with practical Java projects.
-        </p>
-      </li>
-
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">Teaching Assistant - Introductory to Computer Science</h4>
-        <span>Sep 2022 – Dec 2022</span>
-        <p class="timeline-text">
-          University of Washington - Seattle, WA<br><br>
-          ◦ Facilitated 500+ students in learning Java fundamentals and introductory data structures.<br>
-          ◦ Assisted in launching a new Computer Science intro series for the University of Washington.
-        </p>
-      </li>
-
-    </ol>
-  </section>
-
-</article>
-
-
-
-
-
-      <!--
-        - #PORTFOLIO
-      -->
-
-<article class="portfolio" data-page="portfolio">
-
-  <header>
-    <h2 class="h2 article-title">Portfolio</h2>
-  </header>
-
-  <section class="projects">
-
-    <ul class="filter-list">
-      <li class="filter-item">
-        <button class="active" data-filter-btn>All</button>
-      </li>
-      <li class="filter-item">
-        <button data-filter-btn>Applications</button>
-      </li>
-      <li class="filter-item">
-        <button data-filter-btn>Research</button>
-      </li>
-    </ul>
-
-    <div class="filter-select-box">
-      <button class="filter-select" data-select>
-        <div class="select-value" data-selecct-value>Select category</div>
-        <div class="select-icon">
-          <ion-icon name="chevron-down"></ion-icon>
-        </div>
-      </button>
-
-      <ul class="select-list">
-        <li class="select-item"><button data-select-item>All</button></li>
-        <li class="select-item"><button data-select-item>Applications</button></li>
-        <li class="select-item"><button data-select-item>Research</button></li>
+    <!-- Contact -->
+    <section id="contact" class="section container">
+      <h2>Contact me</h2>
+      <p>The best way to reach me is by email. I'm happy to talk about projects, research, or opportunities.</p>
+      <ul class="contact-list">
+        <li><span>Email</span><a href="mailto:tnguyen3758@gmail.com">tnguyen3758@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/tnguyen3758/" target="_blank" rel="noopener">linkedin.com/in/tnguyen3758</a></li>
+        <li><span>GitHub</span><a href="https://github.com/Rujyng" target="_blank" rel="noopener">github.com/Rujyng</a></li>
+        <li><span>CV</span><a href="Resume_v2.pdf" target="_blank" rel="noopener">Download PDF</a></li>
       </ul>
-    </div>
-
-    <ul class="project-list">
-
-      <!-- Seam Carving -->
-      <li class="project-item active" data-filter-item data-category="applications">
-        <a href="./assets/videos/seam_carving_demo.mp4" target="_blank">
-          <figure class="project-img">
-            <div class="project-item-icon-box">
-              <ion-icon name="play-circle-outline"></ion-icon>
-            </div>
-            <img src="./assets/images/seam-carving-thumbnail.png" alt="Seam Carving" loading="lazy">
-          </figure>
-          <h3 class="project-title">Seam Carving</h3>
-          <p class="project-category">Applications</p>
-        </a>
-      </li>
-
-      <!-- Research Poster -->
-      <li class="project-item active" data-filter-item data-category="research">
-        <a href="./assets/pdf/Scholars_Week_Poster.pdf" target="_blank">
-          <figure class="project-img" style="transform: scale(1.1); transition: transform 0.3s ease;">
-            <div class="project-item-icon-box">
-              <ion-icon name="document-outline"></ion-icon>
-            </div>
-            <img src="./assets/images/research-poster-thumbnail.png" alt="AI-Assisted Fault Diagnosis Poster" loading="lazy">
-          </figure>
-          <h3 class="project-title">AI-Assisted Fault Diagnosis</h3>
-          <p class="project-category">Research</p>
-        </a>
-      </li>
-
-    </ul>
-
-  </section>
-
-</article>
-
-
-
-
-
-      <!--
-        - #BLOG
-      -->
-
-      <article class="blog" data-page="blog">
-
-        <header>
-          <h2 class="h2 article-title">Blog</h2>
-        </header>
-
-        <section class="blog-posts">
-
-          <ul class="blog-posts-list">
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-1.jpg" alt="Design conferences in 2022" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Design conferences in 2022</h3>
-
-                  <p class="blog-text">
-                    Veritatis et quasi architecto beatae vitae dicta sunt, explicabo.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-2.jpg" alt="Best fonts every designer" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Best fonts every designer</h3>
-
-                  <p class="blog-text">
-                    Sed ut perspiciatis, nam libero tempore, cum soluta nobis est eligendi.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-3.jpg" alt="Design digest #80" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Design digest #80</h3>
-
-                  <p class="blog-text">
-                    Excepteur sint occaecat cupidatat no proident, quis nostrum exercitationem ullam corporis suscipit.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-4.jpg" alt="UI interactions of the week" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">UI interactions of the week</h3>
-
-                  <p class="blog-text">
-                    Enim ad minim veniam, consectetur adipiscing elit, quis nostrud exercitation ullamco laboris nisi.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-5.jpg" alt="The forgotten art of spacing" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">The forgotten art of spacing</h3>
-
-                  <p class="blog-text">
-                    Maxime placeat, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-6.jpg" alt="Design digest #79" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Design digest #79</h3>
-
-                  <p class="blog-text">
-                    Optio cumque nihil impedit uo minus quod maxime placeat, velit esse cillum.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #CONTACT
-      -->
-
-      <!-- <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header> -->
-
-        <!-- <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d199666.5651251294!2d-121.58334177520186!3d38.56165006739519!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x809ac672b28397f9%3A0x921f6aaa74197fdb!2sSacramento%2C%20CA%2C%20USA!5e0!3m2!1sen!2sbd!4v1647608789441!5m2!1sen!2sbd"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section> -->
-
-        <!-- <section class="contact-form">
-
-          <h3 class="h3 form-title">Contact Form</h3>
-
-          <form action="#" class="form" data-form>
-
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-
-          </form>
-
-        </section>
-
-      </article> -->
-
-    </div>
-
+    </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Tan Nguyen</p>
+    </div>
+  </footer>
 
-
-
-
-
-  <!--
-    - custom js link
-  -->
-  <script src="./assets/js/script.js"></script>
-
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
+  <script src="script.js"></script>
 </body>
-
 </html>
