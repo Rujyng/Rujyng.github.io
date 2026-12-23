@@ -78,6 +78,8 @@
     <ol class="sc-steps">
       <li><strong>Find the catches.</strong> Gemini watches the video in overlapping four-minute parts. For each fish it
       notes the bite, the landing, and the best look at it.</li>
+      <li><strong>Check each one.</strong> Gemini watches every catch again on its own, and drops the ones that only looked
+      like a catch. If the bite is missing, it goes back through the earlier parts of the video to find it.</li>
       <li><strong>Find the stories.</strong> Gemini also picks out tips, facts and stories, and quotes how each one starts
       and ends. Whisper finds those exact words, so a clip doesn't cut off mid-sentence.</li>
       <li><strong>Cut and rank.</strong> Every catch becomes one clip of up to 90 seconds. If it runs long, the middle of the
@@ -89,12 +91,16 @@
     catch in them, and it had no idea when a bite happened. Asking for the bite, the landing and the best look instead
     gives a full catch a beginning, a middle and an end.</p>
 
+    <h2>What the second look fixed</h2>
+    <p>An earlier run on this video ranked porpoises swimming past as its best catch, and counted a tuna that a friend
+    was holding. The angler's own tuna, now clip 2, started just before the landing, five minutes after the bite.
+    Checking each catch again removed the first two, and looking back for the bite made the third a full catch.</p>
+
     <h2>What it still gets wrong</h2>
-    <p>From this video it made six clips, and two are left out above because it misread them. The one it ranked first had
-    no catch at all, just porpoises swimming past. The other was described as landing a mola mola, but it shows a friend
-    holding a tuna.</p>
-    <p>It also missed the bite on the tuna in clip 3. That fight lasted about five minutes, longer than the parts Gemini
-    watches, so the clip starts just before the landing.</p>
+    <p>Wind and engine noise lead to wrong captions. In clip 5, “flat” became “black” and “that set” became “that sick”.
+    Where Whisper isn't confident, there are no captions at all, as with the shouting that opens clip 2.</p>
+    <p>The fish names are Gemini's guesses. The second look has only been tested on this video, so another one
+    could bring new mistakes.</p>
 
     <p class="sc-links">
       <a href="https://github.com/Rujyng/fishing-highlight-generator" target="_blank" rel="noopener">Python source →</a>
