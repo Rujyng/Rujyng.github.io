@@ -1,0 +1,62 @@
+/* Seam carving demo page (colors and layout basics come from style.css) */
+.sc-title { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; line-height: 1.2; }
+.sc-lead { max-width: 640px; margin: 0 0 24px; color: var(--muted); }
+.section h2 { margin-top: 48px; }
+
+.sc-classical { max-width: 640px; margin: 0 0 24px; padding-left: 14px; border-left: 3px solid var(--accent); font-size: 0.95rem; }
+.sc-privacy { max-width: 640px; margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; }
+.sc-privacy strong { color: var(--text); }
+
+.sc-source, .sc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sc-hint { color: var(--muted); font-size: 0.9rem; }
+
+.sc-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-alt);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.93rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sc-btn:hover { border-color: var(--accent); }
+.sc-btn:disabled { opacity: 0.5; cursor: default; border-color: var(--border); }
+.sc-btn-primary { background: var(--accent); border-color: var(--accent); color: var(--bg); min-width: 116px; }
+.sc-btn:focus-visible, .sc-btn:focus-within:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Hidden visually but still reachable by keyboard */
+.sc-btn input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+.sc-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0 12px; }
+.sc-panels figure { margin: 0; min-width: 0; }
+.sc-panels figcaption { margin-bottom: 6px; font-size: 0.93rem; font-weight: 600; }
+.sc-panels figcaption span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.sc-panels canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: var(--bg-alt);
+}
+.sc-dragging .sc-panels canvas { outline: 2px dashed var(--accent); outline-offset: 4px; }
+
+.sc-status { min-height: 1.65em; margin: 0 0 16px; color: var(--muted); font-size: 0.93rem; }
+
+.sc-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-bottom: 20px; font-size: 0.95rem; }
+.sc-controls fieldset { display: flex; align-items: center; gap: 14px; margin: 0; padding: 0; border: 0; }
+.sc-controls legend { float: left; padding: 0; }
+.sc-controls input { accent-color: var(--accent); }
+.sc-amount { display: flex; align-items: center; gap: 10px; }
+.sc-amount span { min-width: 4.2em; font-variant-numeric: tabular-nums; }
+
+.sc-controls .sc-algorithms { flex-wrap: wrap; flex-basis: 100%; gap: 4px 14px; }
+.sc-time { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.sc-steps { padding-left: 20px; }
+.sc-steps li { margin-bottom: 10px; }
+
+@media (max-width: 560px) {
+  .sc-panels { gap: 10px; }
+}
