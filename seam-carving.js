@@ -1,4 +1,4 @@
-import { SeamCarver, MIN_SIZE } from './seam-carver.js';
+import { SeamCarver } from './seam-carver.js';
 
 const MAX_EDGE = 800; // larger photos are scaled down so each seam stays fast to find
 const SAMPLE = 'assets/images/seam-carving-sample.jpg';
@@ -12,13 +12,13 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let photo = null;   // { pixels, width, height }
 let carver = null;
-let target = 0;     // seams to remove in this run
-let removed = 0;
+let removed = { vertical: 0, horizontal: 0 }; // seams removed in this run
 let state = 'idle'; // idle, running, paused, done
 let loadId = 0;
 let timings = {};   // per algorithm: { ms, seams }, for the current photo
 
-const shrink = () => document.querySelector('input[name="shrink"]:checked').value;
+const DIRECTIONS = { width: ['vertical'], height: ['horizontal'], both: ['vertical', 'horizontal'] };
+const directions = () => DIRECTIONS[document.querySelector('input[name="shrink"]:checked').value];
 const algorithm = () => document.querySelector('input[name="algorithm"]:checked').value;
 
 /* Loading */
@@ -73,16 +73,14 @@ async function loadFile(file) {
 
 function reset() {
   if (!photo) return;
-  carver = new SeamCarver(photo.pixels, photo.width, photo.height, shrink());
-  removed = 0;
-  const size = photo[shrink()];
-  target = Math.min(size - MIN_SIZE, Math.round((size * $('amount').value) / 100));
+  carver = new SeamCarver(photo.pixels, photo.width, photo.height);
+  removed = { vertical: 0, horizontal: 0 };
   // The canvas keeps the original size, so the space freed by carving stays visible
   carvedCanvas.width = photo.width;
   carvedCanvas.height = photo.height;
   setState('idle');
   draw();
-  $('status').textContent = `Ready to remove ${target} seams.`;
+  $('status').textContent = `Ready to shrink by ${$('amount').value}%.`;
 }
 
 function draw(seam = null) {
@@ -93,15 +91,30 @@ function draw(seam = null) {
   $('carved-size').textContent = `${carver.width} × ${carver.height}`;
 }
 
-/** Finds the next seam, timing only the search itself (not the drawing). */
+const removedCount = () => removed.vertical + removed.horizontal;
+
+/** The amount is a share of the photo's pixels, so it means the same in every direction. */
+function reachedTarget() {
+  const keep = (photo.width * photo.height * (100 - $('amount').value)) / 100;
+  return carver.width * carver.height <= keep || !directions().some((d) => carver.canRemove(d));
+}
+
+/** Finds the next seam to remove, timing only the search itself (not the drawing). */
 function findSeam() {
   const name = algorithm();
+  const options = directions().filter((d) => carver.canRemove(d));
   const start = performance.now();
-  const seam = carver.findSeam(name);
+  const seams = options.map((d) => carver.findSeam(d, name));
   const timing = (timings[name] ??= { ms: 0, seams: 0 });
   timing.ms += performance.now() - start;
-  timing.seams++;
-  return seam;
+  timing.seams += seams.length;
+  // With both directions, take the seam with less energy per pixel. Totals would favor the shorter one.
+  return seams.reduce((best, seam) => (seam.energy < best.energy ? seam : best));
+}
+
+function remove(seam) {
+  carver.removeSeam(seam);
+  removed[seam.direction]++;
 }
 
 const average = (name) => (timings[name] ? timings[name].ms / timings[name].seams : 0);
@@ -118,18 +131,14 @@ function step() {
   if (reduceMotion.matches) {
     // No animation: carve in short bursts that keep the page responsive
     const stop = performance.now() + 30;
-    while (removed < target && performance.now() < stop) {
-      carver.removeSeam(findSeam());
-      removed++;
-    }
+    while (!reachedTarget() && performance.now() < stop) remove(findSeam());
   } else {
     const seam = findSeam();
     draw(seam);
-    carver.removeSeam(seam);
-    removed++;
+    remove(seam);
   }
   showTimings();
-  if (removed < target) {
+  if (!reachedTarget()) {
     requestAnimationFrame(step);
   } else {
     finish();
@@ -139,7 +148,9 @@ function step() {
 function finish() {
   setState('done');
   draw();
-  let message = `Done: ${removed} seams removed.`;
+  let message = directions().length > 1
+    ? `Done: ${removed.vertical} vertical and ${removed.horizontal} horizontal seams removed.`
+    : `Done: ${removedCount()} seams removed.`;
   const dp = average('dp'), dijkstra = average('dijkstra');
   if (dp && dijkstra) {
     message += ` Dynamic programming was ${(dijkstra / dp).toFixed(1)}× as fast as Dijkstra's.`;
@@ -154,19 +165,19 @@ function setState(next) {
   runButton.textContent = { idle: 'Carve', running: 'Pause', paused: 'Resume', done: 'Carve again' }[state];
   runButton.disabled = !photo;
   $('reset').disabled = state === 'idle';
-  $('download').disabled = removed === 0 || state === 'running';
+  $('download').disabled = removedCount() === 0 || state === 'running';
 }
 
 function run() {
   if (state === 'running') {
     setState('paused');
     draw();
-    $('status').textContent = `Paused after ${removed} of ${target} seams.`;
+    $('status').textContent = `Paused after ${removedCount()} seams.`;
     return;
   }
   if (state === 'done') reset();
   setState('running');
-  $('status').textContent = `Removing ${target} seams…`;
+  $('status').textContent = 'Carving…';
   requestAnimationFrame(step);
 }
 

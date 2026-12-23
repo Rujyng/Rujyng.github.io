@@ -1,10 +1,11 @@
 /* Seam carving demo page (colors and layout basics come from style.css) */
 .sc-title { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; line-height: 1.2; }
-.sc-lead { margin: 0 0 20px; color: var(--muted); font-size: 1.1rem; }
+.sc-lead { max-width: 640px; margin: 0 0 20px; color: var(--muted); font-size: 1.05rem; }
 .section h2 { margin: 64px 0 16px; }
 
 .sc-classical { margin: 0 0 36px; padding-left: 14px; border-left: 3px solid var(--accent); font-size: 0.95rem; }
-.sc-privacy { margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; }
+.sc-privacy { max-width: 640px; margin: 14px 0 0; color: var(--muted); font-size: 0.9rem; }
+.sc-privacy strong { color: var(--text); }
 
 .sc-source, .sc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .sc-hint { color: var(--muted); font-size: 0.9rem; }
