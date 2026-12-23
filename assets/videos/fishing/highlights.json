@@ -1,0 +1,98 @@
+{
+  "duration": 1208.17,
+  "source": {
+    "title": "Jetski Fishing Offshore Compilation 5",
+    "author": "Matthew Huntington",
+    "url": "https://archive.org/details/JetskiFishingOffshoreCompilation5"
+  },
+  "clips": [
+    {
+      "type": "full_catch",
+      "summary": "The angler catches a lingcod.",
+      "segments": [
+        {
+          "start": 1086.5,
+          "end": 1163.3
+        },
+        {
+          "start": 1167.4,
+          "end": 1170.5
+        }
+      ],
+      "file": "highlight_01_full_catch_1086s_to_1170s.mp4",
+      "captioned": "highlight_01_full_catch_1086s_to_1170s_captioned.mp4",
+      "poster": "highlight_01_full_catch_1086s_to_1170s.jpg",
+      "moments": {
+        "bite": 1089.5,
+        "landed": 1157.3,
+        "best_look": 1167.4
+      }
+    },
+    {
+      "type": "full_catch",
+      "summary": "The angler successfully hooks and lands a tuna fish, showing it off to the camera before putting it in a cooler box on the boat's side compartment.",
+      "segments": [
+        {
+          "start": 313.9,
+          "end": 351.85
+        },
+        {
+          "start": 593.95,
+          "end": 646.0
+        }
+      ],
+      "file": "highlight_02_full_catch_313s_to_646s.mp4",
+      "captioned": "highlight_02_full_catch_313s_to_646s_captioned.mp4",
+      "poster": "highlight_02_full_catch_313s_to_646s.jpg",
+      "moments": {
+        "bite": 316.9,
+        "landed": 628.9,
+        "best_look": 633.2
+      }
+    },
+    {
+      "type": "full_catch",
+      "summary": "A small mackerel is caught and put into the cooler box on the jet ski.",
+      "segments": [
+        {
+          "start": 984.7,
+          "end": 1020.6
+        }
+      ],
+      "file": "highlight_03_full_catch_984s_to_1020s.mp4",
+      "captioned": "highlight_03_full_catch_984s_to_1020s_captioned.mp4",
+      "poster": "highlight_03_full_catch_984s_to_1020s.jpg",
+      "moments": {
+        "bite": 987.7,
+        "landed": 1003.1,
+        "best_look": 1011.3
+      }
+    },
+    {
+      "type": "story",
+      "summary": "Coast Guard Mistake",
+      "segments": [
+        {
+          "start": 645.13,
+          "end": 661.25
+        }
+      ],
+      "file": "highlight_04_story_645s_to_661s.mp4",
+      "captioned": "highlight_04_story_645s_to_661s_captioned.mp4",
+      "poster": "highlight_04_story_645s_to_661s.jpg"
+    },
+    {
+      "type": "story",
+      "summary": "Flat water suddenly bringing big waves",
+      "segments": [
+        {
+          "start": 812.17,
+          "end": 825.97
+        }
+      ],
+      "file": "highlight_05_story_812s_to_825s.mp4",
+      "captioned": "highlight_05_story_812s_to_825s_captioned.mp4",
+      "poster": "highlight_05_story_812s_to_825s.jpg"
+    }
+  ]
+}
