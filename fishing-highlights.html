@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fishing Highlight Generator · Tan Nguyen</title>
+  <meta name="description" content="See how a long fishing video becomes a few short clips: every catch from bite to result, plus the best stories.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Titles, buttons and text (sc-) are shared with the seam carving page. Raise v here and on the
+       script below whenever those files change, so browsers don't pair this page with older cached copies -->
+  <link rel="stylesheet" href="seam-carving.css?v=2">
+  <link rel="stylesheet" href="fishing-highlights.css?v=1">
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Tan Nguyen</a>
+      <nav class="nav">
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#timeline">Timeline</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="Resume_v2.pdf" target="_blank" rel="noopener">CV</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section container">
+    <h1 class="sc-title">Fishing Highlight Generator</h1>
+    <p class="sc-lead">Turn a long fishing video into a few clips worth sharing. It finds each catch, from the first
+    pull on the rod to the fish itself, and the moments when the angler says something worth hearing.</p>
+    <p class="sc-classical">Built in Python: Gemini watches the video, Whisper listens to it, and FFmpeg cuts the clips.</p>
+
+    <div id="demo" hidden>
+      <div class="fh-timeline-head">
+        <h2>The full video</h2>
+        <p><span class="fh-key fh-key-kept"></span> In a clip <span class="fh-key fh-key-cut"></span> Cut out</p>
+      </div>
+      <div class="fh-timeline">
+        <div id="pins" class="fh-pins"></div>
+        <div id="track" class="fh-track"><div id="playhead" class="fh-playhead"></div></div>
+        <div class="fh-times"><span>0:00</span><span id="now"></span><span id="length"></span></div>
+      </div>
+
+      <div class="fh-player">
+        <video id="video" controls playsinline preload="metadata"></video>
+        <div class="fh-side">
+          <ol id="clips" class="fh-clips"></ol>
+          <div class="sc-actions">
+            <a id="download" class="sc-btn sc-btn-primary" download>Download clip</a>
+            <label class="fh-captions"><input id="captions" type="checkbox" checked> Captions</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p id="status" class="sc-status" role="status">Loading the clips…</p>
+    <p class="sc-privacy"><strong>The analysis was run ahead of time.</strong> These are the clips it made, so nothing on
+    this page is sent to an AI.</p>
+
+    <h2>How it works</h2>
+    <ol class="sc-steps">
+      <li><strong>Find the catches.</strong> Gemini watches the video in overlapping four-minute parts. For each fish it
+      notes the bite, the landing, and the best look at it.</li>
+      <li><strong>Find the stories.</strong> Gemini also picks out tips, facts and stories, and quotes how each one starts
+      and ends. Whisper finds those exact words, so a clip doesn't cut off mid-sentence.</li>
+      <li><strong>Cut and rank.</strong> Every catch becomes one clip of up to 90 seconds. If it runs long, the middle of the
+      reeling goes first, so the bite and the result always stay. Full catches are ranked above everything else.</li>
+    </ol>
+
+    <h2>Why it looks for catches, not fish</h2>
+    <p>The first version searched for any moment with a fish in view. On one test video, three of its five clips had no
+    catch in them, and it had no idea when a bite happened. Asking for the bite, the landing and the best look instead
+    gives every clip a beginning, a middle and an end.</p>
+
+    <p class="sc-links">
+      <a href="https://github.com/Rujyng/fishing-highlight-generator" target="_blank" rel="noopener">Python source →</a>
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Tan Nguyen</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script type="module" src="fishing-highlights.js?v=1"></script>
+</body>
+</html>

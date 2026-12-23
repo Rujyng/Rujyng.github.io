@@ -1,0 +1,108 @@
+/* Fishing highlights demo page (titles, buttons and text styles come from seam-carving.css) */
+.fh-timeline-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 20px; }
+.section .fh-timeline-head h2 { margin: 0 0 8px; font-size: 1.05rem; letter-spacing: 0; }
+.fh-timeline-head p { margin: 0 0 8px; color: var(--muted); font-size: 0.85rem; }
+.fh-key { display: inline-block; width: 18px; height: 10px; margin: 0 4px 0 12px; border-radius: 3px; }
+
+/* Solid where the clip shows the video, striped where it skips ahead */
+.fh-key-kept, .fh-kept { background: var(--accent); }
+.fh-key-cut, .fh-cut {
+  background: repeating-linear-gradient(135deg, var(--accent) 0 2px, var(--accent-soft) 2px 6px);
+}
+
+.fh-timeline { margin-bottom: 32px; }
+.fh-pins { position: relative; height: 34px; }
+.fh-pin {
+  position: absolute;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  transform: translateX(-50%);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fh-pin:hover { background: var(--accent-soft); }
+.fh-pin[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+.fh-track { position: relative; height: 18px; border-radius: 4px; background: var(--border); }
+.fh-kept, .fh-cut { position: absolute; top: 0; bottom: 0; cursor: pointer; }
+.fh-playhead {
+  position: absolute;
+  z-index: 1;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--text);
+  box-shadow: 0 0 0 1px var(--bg);
+  pointer-events: none;
+}
+.fh-times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+#now { color: var(--text); }
+
+.fh-player { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: start; gap: 28px; }
+.fh-player video { display: block; width: 100%; aspect-ratio: 408 / 728; border-radius: 8px; background: #000; }
+
+.fh-clips { display: grid; gap: 12px; margin: 0 0 20px; padding: 0; list-style: none; }
+.fh-clips li { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-alt); }
+.fh-clips li.fh-selected { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.fh-clip {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.fh-clip:hover { color: var(--accent); }
+.fh-clip span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.fh-clips p { margin: 4px 0 0; color: var(--muted); font-size: 0.93rem; }
+.fh-moments { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.fh-moments button {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.fh-moments button:hover { border-color: var(--accent); }
+
+.fh-pin:focus-visible, .fh-clip:focus-visible, .fh-moments button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a.sc-btn:hover { text-decoration: none; }
+.fh-captions { display: flex; align-items: center; gap: 8px; margin-left: 8px; font-size: 0.95rem; }
+.fh-captions input { accent-color: var(--accent); }
+
+@media (max-width: 640px) {
+  .fh-pin { top: 4px; width: 24px; height: 24px; font-size: 0.78rem; }
+  .fh-player { grid-template-columns: minmax(0, 1fr); }
+  .fh-player video { max-width: 300px; margin: 0 auto; }
+}
