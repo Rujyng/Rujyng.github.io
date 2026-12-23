@@ -59,7 +59,7 @@ async function load(url, readyMessage) {
   timings = {};
   showTimings();
   reset();
-  $('status').textContent = readyMessage + (scale < 1 ? ` Scaled to ${width} × ${height} to keep it quick.` : '');
+  $('status').textContent = readyMessage + (scale < 1 ? ' Scaled down to keep it quick.' : '');
 }
 
 async function loadFile(file) {
@@ -139,13 +139,12 @@ function step() {
 function finish() {
   setState('done');
   draw();
-  const percent = Math.round((100 * removed) / photo[shrink()]);
-  let message = `Done: removed ${removed} seams, leaving ${100 - percent}% of the pixels.`;
+  let message = `Done: ${removed} seams removed.`;
   const dp = average('dp'), dijkstra = average('dijkstra');
   if (dp && dijkstra) {
     message += ` Dynamic programming was ${(dijkstra / dp).toFixed(1)}× as fast as Dijkstra's.`;
   } else {
-    message += ` Now try ${dp ? "Dijkstra's algorithm" : 'dynamic programming'} to compare the speed.`;
+    message += ` Now try ${dp ? "Dijkstra's algorithm" : 'dynamic programming'} to compare.`;
   }
   $('status').textContent = message;
 }

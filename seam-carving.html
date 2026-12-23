@@ -37,10 +37,8 @@
 
   <main class="section container">
     <h1 class="sc-title">Seam Carving</h1>
-    <p class="sc-lead">Make a photo narrower or shorter without squashing it. Seam carving finds the connected
-    path of pixels that matters least, removes it, and repeats. Try it on your own photo.</p>
-    <p class="sc-classical"><strong>Classical by design.</strong> No AI decides what stays and what goes, only
-    color gradients and a shortest-path search. The original Java version was written by hand, without AI tools.</p>
+    <p class="sc-lead">Shrink a photo without squashing it.</p>
+    <p class="sc-classical">A classical algorithm, originally handcrafted in Java.</p>
 
     <div class="sc-source">
       <label class="sc-btn">
@@ -48,10 +46,9 @@
         Choose a photo
       </label>
       <button id="sample" class="sc-btn" type="button">Use the sample</button>
-      <span class="sc-hint">or drop one anywhere on this page.</span>
+      <span class="sc-hint">or drop one here</span>
     </div>
-    <p class="sc-privacy"><strong>Your photos stay private.</strong> All the work happens in your browser. Your photo
-    is never uploaded or saved, and nobody else can see it, including me. It's gone when you close or reload the page.</p>
+    <p class="sc-privacy">Your photo never leaves your browser. It isn't saved, and no one else can see it.</p>
 
     <div class="sc-panels">
       <figure>
@@ -92,21 +89,19 @@
 
     <h2>How it works</h2>
     <ol class="sc-steps">
-      <li><strong>Score every pixel.</strong> Its energy is how sharply the color changes around it. Edges and
-      detail score high; flat areas like sky or water score low. The energy map shows this, with brighter meaning higher.</li>
-      <li><strong>Find the cheapest seam.</strong> This is the connected path across the image with the lowest
-      total energy, shown as the red line.</li>
-      <li><strong>Remove it and repeat.</strong> Each seam takes one pixel from every row (or column), so the image
-      gets exactly one pixel narrower (or shorter).</li>
+      <li><strong>Score</strong> each pixel by how sharply the color changes around it.</li>
+      <li><strong>Find</strong> the connected path with the lowest total score: the red seam.</li>
+      <li><strong>Remove</strong> it, then repeat.</li>
     </ol>
+
     <h2>Why dynamic programming is faster</h2>
-    <p>Both algorithms find a seam with the same lowest energy. Dijkstra's treats the image as a graph, with a vertex
-    for every pixel, and keeps a priority queue to decide which pixel to visit next. But seams only ever move forward
-    one row (or column) at a time, so there is already a natural order to work in. Dynamic programming uses it:
-    one pass over the pixels, with no queue to maintain. Switch between them, even partway through, to compare the time per seam.</p>
-    <p>The original project is in Java, and this page runs a JavaScript port of it.
-    <a href="https://github.com/Rujyng/Seam_Carving" target="_blank" rel="noopener">View the Java source</a> or
-    <a href="assets/videos/seam_carving_demo.mp4" target="_blank" rel="noopener">watch the original demo</a>.</p>
+    <p>Both algorithms find an equally good seam. Dijkstra's keeps a queue to decide which pixel to visit next.
+    Dynamic programming just goes row by row.</p>
+
+    <p class="sc-links">
+      <a href="https://github.com/Rujyng/Seam_Carving" target="_blank" rel="noopener">Java source →</a>
+      <a href="assets/videos/seam_carving_demo.mp4" target="_blank" rel="noopener">Original demo →</a>
+    </p>
   </main>
 
   <footer class="site-footer">
