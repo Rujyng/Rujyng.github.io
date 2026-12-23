@@ -17,6 +17,7 @@ const captions = $('captions');
 
 let duration = 0; // of the full video, in seconds
 let clips = [];
+let source = null; // where the footage comes from: { title, author, url }
 let selected = null;
 let startAt = 0;  // where the clip being loaded should start
 
@@ -112,11 +113,21 @@ function addToTimeline(clip, rank) {
   for (const { start, end } of clip.segments) place('fh-kept', start, end);
 
   const pin = element('button', 'fh-pin', rank);
-  pin.style.left = percent((firstMoment(clip) + lastMoment(clip)) / 2);
   pin.setAttribute('aria-label', `Play clip ${rank}, ${KINDS[clip.type]}, from ${clock(firstMoment(clip))}`);
   pin.addEventListener('click', () => play(clip));
   $('pins').append(pin);
   return pin;
+}
+
+/** Puts each clip's number above its bar, moved right if it would cover the number before it. */
+function placePins() {
+  const middle = ({ clip }) => (firstMoment(clip) + lastMoment(clip)) / 2;
+  let previous = null;
+  for (const part of [...parts].sort((a, b) => middle(a) - middle(b))) {
+    const spot = percent(middle(part));
+    previous = previous ? `max(${spot}, ${previous} + 30px)` : spot;
+    part.pin.style.left = previous;
+  }
 }
 
 function addToList(clip, rank) {
@@ -143,7 +154,7 @@ async function load() {
   try {
     const response = await fetch(`${FOLDER}highlights.json`);
     if (!response.ok) throw new Error(response.status);
-    ({ duration, clips } = await response.json());
+    ({ duration, clips, source } = await response.json());
   } catch (e) {
     $('status').textContent = "The clips couldn't be loaded. Try refreshing the page.";
     return;
@@ -153,7 +164,10 @@ async function load() {
     pin: addToTimeline(clip, index + 1),
     ...addToList(clip, index + 1),
   }));
+  placePins();
   $('length').textContent = clock(duration);
+  $('source').textContent = `${source.title} by ${source.author}`;
+  $('source').href = source.url;
   $('demo').hidden = false;
   show(clips[0], 0, false);
 }

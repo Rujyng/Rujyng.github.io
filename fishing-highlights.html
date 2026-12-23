@@ -56,7 +56,10 @@
       </div>
 
       <div class="fh-player">
-        <video id="video" controls playsinline preload="metadata"></video>
+        <div>
+          <video id="video" controls playsinline preload="metadata"></video>
+          <p class="fh-source">Footage: <a id="source" target="_blank" rel="noopener"></a></p>
+        </div>
         <div class="fh-side">
           <ol id="clips" class="fh-clips"></ol>
           <div class="sc-actions">
@@ -68,8 +71,8 @@
     </div>
 
     <p id="status" class="sc-status" role="status">Loading the clips…</p>
-    <p class="sc-privacy"><strong>The analysis was run ahead of time.</strong> These are the clips it made, so nothing on
-    this page is sent to an AI.</p>
+    <p class="sc-privacy"><strong>The analysis was run ahead of time.</strong> Nothing on this page is sent
+    to an AI.</p>
 
     <h2>How it works</h2>
     <ol class="sc-steps">
@@ -84,7 +87,14 @@
     <h2>Why it looks for catches, not fish</h2>
     <p>The first version searched for any moment with a fish in view. On one test video, three of its five clips had no
     catch in them, and it had no idea when a bite happened. Asking for the bite, the landing and the best look instead
-    gives every clip a beginning, a middle and an end.</p>
+    gives a full catch a beginning, a middle and an end.</p>
+
+    <h2>What it still gets wrong</h2>
+    <p>From this video it made six clips, and two are left out above because it misread them. The one it ranked first had
+    no catch at all, just porpoises swimming past. The other was described as landing a mola mola, but it shows a friend
+    holding a tuna.</p>
+    <p>It also missed the bite on the tuna in clip 3. That fight lasted about five minutes, longer than the parts Gemini
+    watches, so the clip starts just before the landing.</p>
 
     <p class="sc-links">
       <a href="https://github.com/Rujyng/fishing-highlight-generator" target="_blank" rel="noopener">Python source →</a>

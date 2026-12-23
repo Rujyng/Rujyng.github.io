@@ -55,8 +55,10 @@
 }
 #now { color: var(--text); }
 
-.fh-player { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: start; gap: 28px; }
-.fh-player video { display: block; width: 100%; aspect-ratio: 408 / 728; border-radius: 8px; background: #000; }
+.fh-player { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: 24px; }
+.fh-player video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #000; }
+
+.fh-source { margin: 8px 0 0; color: var(--muted); font-size: 0.85rem; }
 
 .fh-clips { display: grid; gap: 12px; margin: 0 0 20px; padding: 0; list-style: none; }
 .fh-clips li { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-alt); }
@@ -104,5 +106,4 @@ a.sc-btn:hover { text-decoration: none; }
 @media (max-width: 640px) {
   .fh-pin { top: 4px; width: 24px; height: 24px; font-size: 0.78rem; }
   .fh-player { grid-template-columns: minmax(0, 1fr); }
-  .fh-player video { max-width: 300px; margin: 0 auto; }
 }
