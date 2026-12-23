@@ -9,7 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="seam-carving.css">
+  <!-- Raise v here and on the script below whenever the seam carving files change, so browsers
+       don't pair this page with older cached copies -->
+  <link rel="stylesheet" href="seam-carving.css?v=2">
   <script>
     // Apply saved theme before paint to avoid a flash
     try {
@@ -116,6 +118,6 @@
   </footer>
 
   <script src="script.js"></script>
-  <script type="module" src="seam-carving.js"></script>
+  <script type="module" src="seam-carving.js?v=2"></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
-import { SeamCarver } from './seam-carver.js';
+// Load the carver with the same ?v= as this file, so the two always come from the same release
+const { SeamCarver } = await import(`./seam-carver.js${new URL(import.meta.url).search}`);
 
 const MAX_EDGE = 800; // larger photos are scaled down so each seam stays fast to find
 const SAMPLE = 'assets/images/seam-carving-sample.jpg';
