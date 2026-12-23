@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="320" viewBox="0 0 680 320" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">
+  <!-- Cards crop the sides or the top and bottom, so everything stays inside x 105-575 and y 50-270 -->
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" orient="auto"><path d="M0 0 10 5 0 10z" fill="#2563eb"/></marker>
+    <marker id="amber" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" orient="auto"><path d="M0 0 10 5 0 10z" fill="#d97706"/></marker>
+  </defs>
+  <rect width="680" height="320" fill="#e8efff"/>
+
+  <g transform="translate(340 160) scale(.9) translate(-343 -160)">
+  <!-- Queue A: first come, first served, so every process looks the same -->
+  <text x="112" y="107" font-size="34" fill="#1c1e21" text-anchor="middle">A</text>
+  <rect x="140" y="58" width="272" height="74" rx="12" fill="#fff" stroke="#b9ccf8" stroke-width="3"/>
+  <g fill="#2563eb"><rect x="358" y="72" width="40" height="46" rx="7"/><rect x="308" y="72" width="40" height="46" rx="7"/></g>
+
+  <!-- Queue B: sorted, with the highest priority next to the CPU -->
+  <text x="112" y="237" font-size="34" fill="#1c1e21" text-anchor="middle">B</text>
+  <rect x="140" y="188" width="272" height="74" rx="12" fill="#fff" stroke="#b9ccf8" stroke-width="3"/>
+  <g fill="#7da2f5"><rect x="358" y="202" width="40" height="46" rx="7"/><rect x="308" y="212" width="40" height="36" rx="7"/><rect x="258" y="222" width="40" height="26" rx="7"/><rect x="208" y="232" width="40" height="16" rx="6"/></g>
+
+  <!-- A process that keeps getting interrupted moves up from B to A -->
+  <path d="M186 214V96" fill="none" stroke="#d97706" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 13" marker-end="url(#amber)"/>
+
+  <!-- The CPU takes from A first -->
+  <g fill="none" stroke="#2563eb" stroke-linecap="round"><path d="M424 95C456 95 442 140 476 140" stroke-width="8" marker-end="url(#blue)"/><path d="M424 225C456 225 442 182 476 182" stroke-width="6" stroke-opacity=".55" marker-end="url(#blue)"/></g>
+  <g stroke="#1c1e21" stroke-width="6" stroke-linecap="round"><path d="M518 106v110M542 106v110M566 106v110"/></g>
+  <rect x="496" y="116" width="92" height="90" rx="12" fill="#1c1e21"/>
+  <text x="542" y="171" font-size="28" fill="#fff" text-anchor="middle">CPU</text>
+  </g>
+</svg>
